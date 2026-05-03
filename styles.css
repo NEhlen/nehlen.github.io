@@ -1,0 +1,669 @@
+:root {
+  --ink: #101114;
+  --muted: #5c6470;
+  --paper: #f7f7f3;
+  --surface: #ffffff;
+  --line: #dce0e6;
+  --blue: #224f76;
+  --green: #2d6c5d;
+  --pink: #c63e82;
+  --yellow: #e1bd45;
+  --purple: #352861;
+  --shadow: 0 24px 60px rgba(16, 17, 20, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+.site-header {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom: 1px solid rgba(220, 224, 230, 0.85);
+  display: flex;
+  justify-content: space-between;
+  left: 0;
+  padding: 16px clamp(20px, 5vw, 64px);
+  position: sticky;
+  right: 0;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(18px);
+}
+
+.brand {
+  align-items: center;
+  display: inline-flex;
+  gap: 10px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.brand-mark {
+  align-items: center;
+  background: var(--ink);
+  border-radius: 50%;
+  color: white;
+  display: inline-flex;
+  font-size: 12px;
+  height: 34px;
+  justify-content: center;
+  width: 34px;
+}
+
+.site-nav {
+  align-items: center;
+  display: flex;
+  gap: 24px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--ink);
+}
+
+.nav-toggle {
+  background: transparent;
+  border: 0;
+  display: none;
+  height: 38px;
+  padding: 8px;
+  width: 42px;
+}
+
+.nav-toggle span {
+  background: var(--ink);
+  display: block;
+  height: 2px;
+  margin: 5px 0;
+  width: 100%;
+}
+
+.hero {
+  color: white;
+  display: grid;
+  min-height: clamp(620px, 78vh, 820px);
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-media {
+  background:
+    linear-gradient(90deg, rgba(9, 10, 18, 0.92) 0%, rgba(9, 10, 18, 0.74) 44%, rgba(9, 10, 18, 0.24) 100%),
+    url("assets/graphene-hero.jpg") center / cover;
+  inset: 0;
+  position: absolute;
+}
+
+.hero-content {
+  align-self: end;
+  max-width: 980px;
+  padding: clamp(84px, 13vw, 160px) clamp(20px, 5vw, 64px) clamp(48px, 8vw, 84px);
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow,
+.label {
+  color: var(--pink);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0;
+  margin: 0 0 12px;
+  text-transform: uppercase;
+}
+
+.hero .eyebrow {
+  color: var(--yellow);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(52px, 9vw, 120px);
+  letter-spacing: 0;
+  line-height: 0.92;
+  margin-bottom: 28px;
+}
+
+h2 {
+  font-size: clamp(32px, 4vw, 58px);
+  letter-spacing: 0;
+  line-height: 1.04;
+  margin-bottom: 0;
+}
+
+h3 {
+  font-size: 22px;
+  letter-spacing: 0;
+  line-height: 1.18;
+  margin-bottom: 10px;
+}
+
+.hero-lede {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(19px, 2.1vw, 28px);
+  line-height: 1.38;
+  margin-bottom: 32px;
+  max-width: 860px;
+}
+
+.hero-actions,
+.inline-actions,
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.button {
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  display: inline-flex;
+  font-weight: 800;
+  min-height: 46px;
+  padding: 0 18px;
+  text-decoration: none;
+}
+
+.button.primary {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+
+.button.light {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.38);
+  color: white;
+}
+
+.button:hover {
+  border-color: currentColor;
+}
+
+.section {
+  padding: 78px clamp(20px, 5vw, 64px);
+}
+
+.section-heading {
+  margin-bottom: 34px;
+  max-width: 900px;
+}
+
+.professional-section,
+.projects-section {
+  background: var(--surface);
+}
+
+.professional-layout,
+.research-layout,
+.contact-section,
+.video-section {
+  display: grid;
+  gap: clamp(28px, 5vw, 56px);
+  grid-template-columns: minmax(280px, 0.55fr) minmax(0, 1fr);
+}
+
+.profile-card,
+.project-card,
+.thesis-card,
+.contact-links a {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(16, 17, 20, 0.06);
+  overflow: hidden;
+}
+
+.portrait {
+  aspect-ratio: 1;
+  object-fit: cover;
+  width: 100%;
+}
+
+.stats,
+.research-stats {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+}
+
+.stats {
+  padding: 22px;
+}
+
+.stats div,
+.research-stats div {
+  border-top: 1px solid var(--line);
+  padding: 16px 0 0;
+}
+
+.stats div:first-child,
+.research-stats div:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.stats dt,
+.research-stats dt,
+.project-meta,
+.contact-links span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.stats dd,
+.research-stats dd {
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 800;
+  margin: 4px 0 0;
+}
+
+.focus-copy {
+  align-self: end;
+}
+
+.focus-copy > p,
+.research-copy > p,
+.video-copy p,
+.project-copy p,
+.thesis-card p {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.66;
+}
+
+.focus-copy > p,
+.research-copy > p {
+  font-size: 20px;
+  max-width: 900px;
+}
+
+.focus-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 28px;
+}
+
+.focus-grid article {
+  background: #f4f7f7;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 22px;
+}
+
+.focus-grid p {
+  color: var(--muted);
+  line-height: 1.58;
+  margin-bottom: 0;
+}
+
+.research-section {
+  background: #11131d;
+  color: white;
+}
+
+.research-section .eyebrow,
+.research-section .label {
+  color: var(--yellow);
+}
+
+.research-section .button {
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.thesis-card {
+  background: #1b1d2b;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.thesis-card img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  width: 100%;
+}
+
+.thesis-card div {
+  padding: 24px;
+}
+
+.thesis-card p,
+.research-copy > p {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.thesis-card a,
+.project-copy a {
+  color: var(--blue);
+  display: inline-flex;
+  font-weight: 800;
+  margin-top: 18px;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.thesis-card a {
+  color: var(--yellow);
+}
+
+.research-stats {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  grid-template-columns: repeat(3, 1fr);
+  margin: 28px 0;
+  padding: 18px 0;
+}
+
+.research-stats div {
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 0;
+  padding: 0 18px;
+}
+
+.research-stats div:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.research-stats dt {
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.research-stats dd {
+  color: white;
+}
+
+.publication-list {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+}
+
+.publication-list li {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 64px minmax(0, 1fr);
+  padding: 14px 16px;
+}
+
+.publication-list span {
+  color: var(--yellow);
+  font-weight: 800;
+}
+
+.publication-list strong {
+  line-height: 1.35;
+}
+
+.project-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.project-card.feature {
+  grid-column: span 2;
+}
+
+.project-card img {
+  aspect-ratio: 16 / 10;
+  background: #e5e8ed;
+  object-fit: cover;
+  width: 100%;
+}
+
+.project-copy {
+  padding: 24px;
+}
+
+.project-meta {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  text-transform: none;
+}
+
+.compact-card {
+  display: flex;
+  min-height: 300px;
+}
+
+.video-section {
+  align-items: stretch;
+  background: var(--purple);
+  color: white;
+}
+
+.video-section .eyebrow {
+  color: var(--yellow);
+}
+
+.video-copy p {
+  color: rgba(255, 255, 255, 0.76);
+  margin-bottom: 0;
+  max-width: 660px;
+}
+
+.video-link {
+  align-items: end;
+  background:
+    url("assets/phd-animation.jpg") center / cover;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  display: flex;
+  min-height: 260px;
+  padding: 24px;
+  text-decoration: none;
+}
+
+.video-link span {
+  background: white;
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 800;
+  padding: 12px 16px;
+}
+
+.contact-section {
+  align-items: start;
+  background: var(--paper);
+}
+
+.contact-links {
+  flex-direction: column;
+}
+
+.contact-links a {
+  display: grid;
+  gap: 6px;
+  padding: 20px;
+  text-decoration: none;
+}
+
+.contact-links a:hover {
+  border-color: var(--green);
+}
+
+.contact-links strong {
+  font-size: 18px;
+}
+
+.site-footer {
+  align-items: center;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  display: flex;
+  font-size: 14px;
+  font-weight: 800;
+  justify-content: space-between;
+  padding: 28px clamp(20px, 5vw, 64px);
+}
+
+.site-footer a {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 1040px) {
+  .professional-layout,
+  .research-layout,
+  .contact-section,
+  .video-section {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-card {
+    max-width: 420px;
+  }
+
+  .focus-grid,
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-card.feature {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 900px) {
+  .nav-toggle {
+    display: block;
+  }
+
+  .site-nav {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px;
+    position: absolute;
+    right: 20px;
+    top: 62px;
+    width: min(280px, calc(100vw - 40px));
+  }
+
+  .site-nav.open {
+    display: flex;
+  }
+
+  .site-nav a {
+    padding: 12px;
+    width: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    min-height: auto;
+  }
+
+  .hero-media {
+    background:
+      linear-gradient(180deg, rgba(9, 10, 18, 0.72), rgba(9, 10, 18, 0.96)),
+      url("assets/graphene-portrait.jpg") center / cover;
+  }
+
+  .hero-content {
+    padding-top: 92px;
+  }
+
+  h1 {
+    font-size: clamp(46px, 16vw, 72px);
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions .button {
+    justify-content: center;
+  }
+
+  .focus-grid,
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card.feature {
+    grid-column: auto;
+  }
+
+  .research-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .research-stats div {
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 14px 0 0;
+  }
+
+  .research-stats div:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .publication-list li {
+    grid-template-columns: 1fr;
+  }
+
+  .project-meta {
+    display: grid;
+  }
+
+  .site-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+}
